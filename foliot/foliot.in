@@ -39,6 +39,12 @@ exec @GUILE@ --no-auto-compile -e main -s "$0" "$@"
 ;;; Code:
 
 
+(add-to-load-path "@SITEDIR@")
+
+(eval-when (expand load eval)
+  (set! %load-compiled-path
+        (cons "@SITECCACHEDIR@" %load-compiled-path)))
+
 (use-modules (ice-9 getopt-long)
 	     (system repl server)
 	     (grip utils)

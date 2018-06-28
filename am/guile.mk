@@ -21,13 +21,8 @@
 ####
 
 
-if USE_GUILE_SITE
-  sitedir=$(GUILE_GNOME_SITE)
-  siteccachedir = $(GUILE_SITE_CCACHE)
-else
-  sitedir=$(datadir)/foliot
-  siteccachedir = $(libdir)/foliot/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
-endif
+moddir=@SITEDIR@
+godir=@SITECCACHEDIR@
 
 
 GOBJECTS = $(SOURCES:%.scm=%.go)

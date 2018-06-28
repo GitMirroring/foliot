@@ -60,23 +60,6 @@ GUILE_PROGS([2.0.14])
 GUILE_SITE_DIR
 GUILE_SITE_CCACHE_DIR
 GUILE_MODULE_REQUIRED([gnome-2])
-f
-AC_ARG_WITH(
-  [guile-site],
-  [AS_HELP_STRING(
-     [--with-guile-site],
-     [install source modules using Guile-Gnome site dir and compiled files using Guile's site-ccache dir])],
-  [case "x$withval" in
-     xyes)
-     guile_site="yes";;
-     *)
-     guile_site="";;
-   esac],
-  [guile_site=""])
-
-AM_CONDITIONAL(
-  [USE_GUILE_SITE],
-  [test $guile_site = yes])
 
 GUILE_GNOME_PROGS([2.16.5])
 GUILE_GNOME_FLAGS
@@ -92,6 +75,30 @@ GUILE_GNOME_MODULE_REQUIRED([gnome gobject])
 GUILE_GNOME_MODULE_REQUIRED([gnome gtk])
 GUILE_GNOME_MODULE_REQUIRED([gnome gtk gdk-event])
 GUILE_GNOME_MODULE_REQUIRED([gnome glade])
+
+AC_ARG_WITH(
+  [guile-site],
+  [AS_HELP_STRING(
+     [--with-guile-site],
+     [install source modules using Guile-Gnome site dir and compiled files using Guile's site-ccache dir])],
+  [case "x$withval" in
+     xyes)
+     guile_site="yes";;
+     *)
+     guile_site="no";;
+   esac],
+  [guile_site="no"])
+
+if test "x$guile_site" = "xyes"; then
+   SITEDIR="$GUILE_GNOME_SITE";
+   SITECCACHEDIR="$GUILE_SITE_CCACHE";
+else
+   SITEDIR="$prefix/share/foliot";
+   SITECCACHEDIR="$prefix/lib/foliot/guile/$GUILE_EFFECTIVE_VERSION/site-ccache";
+fi
+AC_SUBST([SITEDIR])
+AC_SUBST([SITECCACHEDIR])
+
 
 # Checks are in Grip_SQLite
 PKG_CHECK_MODULES(SQLite3, sqlite3 >= 3.7)
@@ -154,8 +161,19 @@ AC_CONFIG_FILES(
   [foliot/foliot],
   [chmod +x foliot/foliot])
 AC_CONFIG_FILES([
+        meta/foliot-1.0.pc
         Makefile
         doc/Makefile
         test-suite/Makefile
 ])
 AC_OUTPUT
+
+AC_MSG_NOTICE(
+  []
+  []
+  [prefix=${prefix}]
+  [--with-guile-site="$guile_site"]
+  []
+  [sitedir (source code): ${SITEDIR}]
+  [siteccachedir (compiled modules): ${SITECCACHEDIR}]
+  [])
