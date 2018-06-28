@@ -1,0 +1,11 @@
+# Package Information for pkg-config
+
+prefix=@prefix@
+
+sitedir=@SITEDIR@
+siteccachedir=@SITECCACHEDIR@
+
+Name: GNU Foliot
+Description: A small and easy to use time keeping application
+
+Version: @VERSION@

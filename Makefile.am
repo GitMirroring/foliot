@@ -23,8 +23,9 @@
 
 include $(top_srcdir)/am/guile.mk
 
-moddir=$(sitedir)
-godir=$(siteccachedir)
+pkgconfigdir=$(libdir)/pkgconfig
+pkgconfig_DATA=meta/foliot-1.0.pc
+
 
 SOURCES = \
 	foliot/config.scm		\
@@ -67,6 +68,7 @@ EXTRA_DIST = \
 	NEWS				\
 	README				\
 	pre-inst-env.in			\
+	meta/foliot-1.0.pc.in		\
 	foliot/foliot.in		\
 	$(wildcard am/*)		\
 	$(wildcard m4/*)		\
@@ -77,6 +79,7 @@ EXTRA_DIST = \
 bin_SCRIPTS = foliot/foliot
 
 CLEANFILES = \
+	meta/foliot-1.0.pc		\
 	$(GOBJECTS)			\
 	$(bin_SCRIPTS)
 

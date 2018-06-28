@@ -16,6 +16,7 @@ foliot-*.tar.gz
 foliot-*.tar.gz.sig
 Makefile
 Makefile.in
+meta/foliot-1.0.pc
 meta/guild
 doc/version.texi
 doc/stamp-vti
