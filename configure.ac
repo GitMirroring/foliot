@@ -88,13 +88,14 @@ AC_ARG_WITH(
      guile_site="no";;
    esac],
   [guile_site="no"])
+AC_SUBST([guile_site])
 
 if test "x$guile_site" = "xyes"; then
    SITEDIR="$GUILE_GNOME_SITE";
    SITECCACHEDIR="$GUILE_SITE_CCACHE";
 else
-   SITEDIR="$prefix/share/foliot";
-   SITECCACHEDIR="$prefix/lib/foliot/guile/$GUILE_EFFECTIVE_VERSION/site-ccache";
+   SITEDIR="$datadir/foliot";
+   SITECCACHEDIR="$libdir/foliot/guile/$GUILE_EFFECTIVE_VERSION/site-ccache";
 fi
 AC_SUBST([SITEDIR])
 AC_SUBST([SITECCACHEDIR])
@@ -171,9 +172,31 @@ AC_OUTPUT
 AC_MSG_NOTICE(
   []
   []
-  [prefix=${prefix}]
+  [prefix=$prefix]
+  [exec_prefix=$exec_prefix]
+  [libdir=$libdir]
+  [datarootdir=$datarootdir]
+  [datadir=$datadir]
+  [bindir=$bindir]
   [--with-guile-site="$guile_site"]
   []
   [sitedir (source code): ${SITEDIR}]
   [siteccachedir (compiled modules): ${SITECCACHEDIR}]
   [])
+
+if test "x$guile_site" = "xno"; then
+  AC_MSG_WARN(
+    []
+    []
+    [Please note that the following warning only apply to the use of Foliot's]
+    [modules in a separate Guile REPL. It does not apply to Foliot incantations]
+    [launched using the Foliot script, neither to the spawned Guile REPL]
+    [launched when --debug is passed.]
+
+    [Since --with-guile-site="no", sitedir and siteccachedir differ from]
+    [the one used by Guile-Gnome and Guile. You have to augment both Guile's]
+    [%load-path and %load-compiled-path variables before to use Foliot's modules]
+    [(see 'Environment Variables' and 'Load Paths' in the Guile Reference Manual).]
+    []
+    [Otherwise, consider using --with-guile-site=yes])
+fi
