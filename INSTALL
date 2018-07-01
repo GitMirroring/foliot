@@ -70,62 +70,35 @@ Happy GNU Foliot!
 
 *** Notes
 
-[1] The default and --prefix installation locations for source modules
-    and compiled files (in the absence of --with-guile-site=yes,
-    otherwise see below) are:
+[1] The default and --prefix install locations for source modules and
+    compiled files (in the absence of --with-guile-site=yes) are:
 
-      $(datadir)/foliot
-      $(libdir)/foliot/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
+	    $(datadir)/foliot
+	    $(libdir)/foliot/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
 
-    In the above, $(datadir) is substituted to the default
-    /usr/local/share or /your/prefix/share and $(libdir) is substituted
-    to /usr/local/lib or /your/prefix/lib, when/if --prefix was passed.
+    If you pass --with-guile-site=yes, these becomes:
 
-    $(GUILE_EFFECTIVE_VERSION) is substituted to the stable version
-    number with which Foliot is being compile, for example, 2.2
+	    the Guile site directory
+	    the Guile site-ccache directory
 
-    Unless you passed --with-guile-site=yes, you must augment Guile's
-    %load-path and %load-compiled-path, respectively, with the two
-    (substituted) paths described above, so that Guile finds Foliot's
-    installed source modules and compiled files.
 
-    To do this, you either (a) create/update your personnal ~/.guile
-    file, (b) update Guile's global site init.scm file or (c)
-    define/update both GUILE_LOAD_PATH and GUILE_LOAD_COMPILED_PATH
-    (Make sure you read Guile's manual 'Environment Variables' and 'Load
-    Paths' subsections if you are not familiar).
+[2] The configure step reports these locations as the content of the
+    sitedir and siteccachedir variables, respectivelly the source
+    modules and compiled files install locations.
 
-    Here is an example for (c), assuming these variables were not
-    already defined and no --prefix has been given, using the Bash
-    shell:
+    After installation, you may consult these variables using
+    pkg-config:
 
-      export GUILE_LOAD_PATH="/usr/local/share/foliot"
-      export GUILE_LOAD_COMPILED_PATH="/usr/local/lib/foliot/guile/2.2/site-ccache"
-
-[2] If you pass --with-guile-site=yes, Foliot's source modules will be
-    installed in the Guile-Gnome site directory and compiled files will
-    be installed using Guile's site-ccache directory.  You may check
-    these two locations using:
-
-	    guile -c "(use-modules (gnome-2)) (display (path %load-path \"gnome/gtk.scm\")))) (newline)"
-	    guile -c "(display (%site-ccache-dir)) (newline)"
+	    pkg-config foliot-1.0 --variable=sitedir
+	    pkg-config foliot-1.0 --variable=siteccachedir
 
 [3] To install Foliot, you must have write permissions to the default or
-    $prefix dir and its subdirs, as well as to both Guile-Gnome site
-    directory and Guile's site-ccache directory if --with-guile-site=yes
-    was passed.
+    $prefix dir and its subdirs, as well as to Guile-Gnome site and
+    Guile's site-ccache directories if --with-guile-site=yes was passed.
 
-[4] Unless already done, add $prefix/bin to the PATH variable of your
-	  default shell configuration file.  As an example, using bash,
-	  you would add the following line at the end of your .bashrc
-	  file [assuming --prefix=/opt]:
-
-		export PATH=/opt/bin:$PATH
-
-[5] Like for any other GNU Tool Chain compatible software, you may
+[4] Like for any other GNU Tool Chain compatible software, you may
     install the documentation locally using make install-info, make
-    install-html and/or make install-pdf. Note that as it is, GNU
-    Foliot’s documentation still is a mock-up.
+    install-html and/or make install-pdf.
 
 
 * the GNU standard INSTALL file content
