@@ -96,7 +96,6 @@ distclean-local:
 	rm -f aclocal.m4
 	rm -rf autom4te.cache
 	rm -rf build-aux
-	rm -f configure
 	rm -f *~
 	rm -f foliot-*.tar.gz
 	rm -f foliot-*.tar.gz.sig
