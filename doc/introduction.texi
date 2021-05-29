@@ -273,6 +273,6 @@ on the @uref{@value{UFOLIOT-BUGS-LISTINFO}, list information page}.
 @subsection IRC
 
 Most of the time you can find me on irc, channel @emph{#guile},
-@emph{#guix} and @emph{#scheme} on @emph{irc.freenode.net},
+@emph{#guix} and @emph{#scheme} on @emph{irc.libera.chat},
 @emph{#clutter} on @emph{irc.gnome.org}, under the nickname
 @strong{daviid}.
