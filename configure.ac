@@ -7,7 +7,7 @@ dnl
 define(FOLIOT_CONFIGURE_COPYRIGHT,[[
 
 
-Copyright (C) 2015 - 2018
+Copyright (C) 2015 - 2018, 2024
 Free Software Foundation, Inc.
 
 This file is part of GNU Foliot.
@@ -58,7 +58,6 @@ AM_CONDITIONAL(HAVE_MAKEINFO, test "$have_makeinfo" = yes)
 GUILE_PKG([2.2 2.0])
 GUILE_PROGS([2.0.14])
 GUILE_SITE_DIR
-GUILE_SITE_CCACHE_DIR
 GUILE_MODULE_REQUIRED([gnome-2])
 
 GUILE_GNOME_PROGS([2.16.5])
