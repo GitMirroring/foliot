@@ -197,5 +197,5 @@ if test "x$guile_site" = "xno"; then
     [%load-path and %load-compiled-path variables before to use Foliot's modules]
     [(see 'Environment Variables' and 'Load Paths' in the Guile Reference Manual).]
     []
-    [Otherwise, consider using --with-guile-site=yes])
+    [Otherwise, consider using --with-guile-site])
 fi

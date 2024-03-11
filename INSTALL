@@ -2,6 +2,20 @@
 
 #+TITLE: GNU Foliot INSTALL
 
+#+BEGIN_COMMENT
+
+Copyright (C) 2024
+Free Software Foundation, Inc.
+
+This document is part of GNU Foliot.
+
+Copying and distribution of this file, with or without modification, are
+permitted in any medium without royalty provided the copyright notice
+and this notice are preserved.  This file is offered as-is, without any
+warranty.
+
+#+END_COMMENT
+
 * GNU Foliot
 
 GNU Foliot
@@ -58,7 +72,7 @@ proceed with the following steps:
 	cd <download-path>
 	tar zxf foliot-0.9.8.tar.gz
 	cd foliot-0.9.8
-	./configure [--prefix=/your/prefix] [--with-guile-site=yes]
+	./configure [--prefix=/your/prefix] [--with-guile-site]
 	make
 	make install
 
@@ -71,18 +85,15 @@ Happy GNU Foliot!
 *** Notes
 
 [1] The default and --prefix install locations for source modules and
-    compiled files (in the absence of --with-guile-site=yes) are:
+    compiled files (in the absence of --with-guile-site) are:
 
 	    $(datadir)/foliot
 	    $(libdir)/foliot/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
 
-    If you pass --with-guile-site=yes, these becomes:
+    If you pass --with-guile-site, these locations become the Guile
+    global site and site-ccache directories, respectively.
 
-	    the Guile site directory
-	    the Guile site-ccache directory
-
-
-[2] The configure step reports these locations as the content of the
+    The configure step reports these locations as the content of the
     sitedir and siteccachedir variables, respectivelly the source
     modules and compiled files install locations.
 
@@ -92,13 +103,30 @@ Happy GNU Foliot!
 	    pkg-config foliot-1.0 --variable=sitedir
 	    pkg-config foliot-1.0 --variable=siteccachedir
 
-[3] To install Foliot, you must have write permissions to the default or
-    $prefix dir and its subdirs, as well as to Guile-Gnome site and
-    Guile's site-ccache directories if --with-guile-site=yes was passed.
+    You will need - unless you have used --with-guile-site, or unless
+    these locations are already ’known’ by Guile - to define or augment
+    your GUILE_LOAD_PATH and GUILE_COMPILED_PATH environment variables
+    with these locations, respectively (or %load-path and
+    %load-compiled-path at run time if you prefer (See Environment
+    Variables and Load Path in the Guile Reference Manual) [fn:1]
 
-[4] Like for any other GNU Tool Chain compatible software, you may
+[2] To install Foliot, you must have write permissions to the default or
+    $(prefix) dir and its subdirs, as well as to Guile-Gnome site and
+    Guile's site-ccache directories if --with-guile-site was passed.
+
+[3] Like for any other GNU Tool Chain compatible software, you may
     install the documentation locally using make install-info, make
     install-html and/or make install-pdf.
+
+Footnotes:
+
+[fn:1] In this case, you may as well decide to either alter your
+       $HOME/.guile personal file, or, if you are working in a
+       multi-user environmet, you may also opt for a global
+       configuration. In this case, the file must be named init.scm and
+       placed it here (evaluate the following expression in a terminal):
+
+         guile -c "(display (%global-site-dir))(newline)"
 
 
 * the GNU standard INSTALL file content
