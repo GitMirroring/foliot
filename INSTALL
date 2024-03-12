@@ -90,10 +90,12 @@ Happy GNU Foliot!
 	    $(datadir)/foliot
 	    $(libdir)/foliot/guile/$(GUILE_EFFECTIVE_VERSION)/site-ccache
 
-    If you pass --with-guile-site, these locations become the Guile
-    global site and site-ccache directories, respectively.
+    If you pass --with-guile-site, these locations become:
 
-    The configure step reports these locations as the content of the
+		Guile-GNOME site directory
+		Guile site-ccache directory
+
+[2] The configure step reports these locations as the content of the
     sitedir and siteccachedir variables, respectivelly the source
     modules and compiled files install locations.
 
@@ -110,11 +112,11 @@ Happy GNU Foliot!
     %load-compiled-path at run time if you prefer (See Environment
     Variables and Load Path in the Guile Reference Manual) [fn:1]
 
-[2] To install Foliot, you must have write permissions to the default or
+[3] To install Foliot, you must have write permissions to the default or
     $(prefix) dir and its subdirs, as well as to Guile-Gnome site and
     Guile's site-ccache directories if --with-guile-site was passed.
 
-[3] Like for any other GNU Tool Chain compatible software, you may
+[4] Like for any other GNU Tool Chain compatible software, you may
     install the documentation locally using make install-info, make
     install-html and/or make install-pdf.
 
